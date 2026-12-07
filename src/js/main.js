@@ -5,6 +5,7 @@ import { initDropdown } from "./components/dropdown.js";
 import { initSearchButtons } from "./components/search-buttons.js";
 import { initSearchSong } from "./components/search-song.js";
 import { initEndScreens } from "./components/end-screens.js";
+import { initSongList } from "./core/songs-list.js";
 
 // global guessNum handling
 export let guessNum = 1;
@@ -17,5 +18,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     initDropdown();
     initSearchButtons();
     initSearchSong();
+    await initSongList();
     initEndScreens();
 });

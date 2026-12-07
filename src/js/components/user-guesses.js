@@ -31,20 +31,17 @@ export function renderGuessBlocks(type, songName) {
 // verifies user guess serverside through database rpc
 export async function verifyUserGuess(dropdownItem) {
     // unpack attributes
-    const id = dropdownItem.getAttribute("data-id");
-    const title = dropdownItem.getAttribute("data-title");
-    const composer = dropdownItem.getAttribute("data-composer");
+    const id = dropdownItem.getAttribute("id");
     const songName = dropdownItem.textContent;
 
     // check user guess in rpc
     const { data, error } = await supabaseClient.rpc("check_guess", {
         song_id_guess: id,
-        composer_guess: composer,
         guess_num: guessNum
     });
 
     // if error occurred, print error and stop function
-    if (error) {
+    if (error || !data) {
         console.log(error);
         return;
     }

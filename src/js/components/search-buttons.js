@@ -44,10 +44,8 @@ export function initSearchButtons() {
         if (dropdown.hasChildNodes()) {
             // get song at top of the list
             const topChild = dropdown.firstChild;
-            // format title for checking
-            const topChildTitle = topChild.getAttribute("data-title") + " - " + topChild.getAttribute("data-composer");
             // if search bar is filled correctly
-            if (dropdown.children.length === 1 && topChildTitle === searchBar.value) {
+            if (dropdown.children.length === 1 && topChild.textContent === searchBar.value) {
                 await sendGuess(topChild);
             }
         }

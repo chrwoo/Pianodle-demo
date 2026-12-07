@@ -38,28 +38,24 @@ export function renderDropdown(songData) {
     // stop function if there are no found songs
     if (!songData || songData.length === 0) {return}
 
-    for (const song of songData) {
+    for (const songInfo of songData) {
         // skip rendering for songs already guessed
-        if (songsGuessed.has(song["id"])) {continue;}
+        if (songsGuessed.has(songInfo.id)) continue;
         // create button for song
         const dropdownItem = document.createElement("button");
 
         dropdownItem.type = "button";
         dropdownItem.className = "dropdown-item";
-        dropdownItem.textContent = `${song["title"]} - ${song["composer"]}`;
-        // attributes for guess checking
-        dropdownItem.setAttribute("data-id", song["id"]);
-        dropdownItem.setAttribute("data-title", song["title"]);
-        dropdownItem.setAttribute("data-composer", song["composer"]);
+        dropdownItem.textContent = `${songInfo.title} - ${songInfo.composer}`;
+        // set id attribute for guess checking
+        dropdownItem.setAttribute("id", songInfo.id);
 
         // on click functionality
         dropdownItem.addEventListener("click", (event) => {
             // automatically put search in search bar
             searchBar.value = event.currentTarget.textContent;
-
-            // rerender dropdown
-            const singleSongData = [song];
-            renderDropdown(singleSongData);
+            // rerender dropdown with just this song
+            renderDropdown([songInfo]);
         });
         
         // add item to dropdown
