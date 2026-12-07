@@ -6,3 +6,6 @@ node_modules/
 
 # Ignore local vscode settings
 .vscode/
+
+# Ignore db testing files
+supabase/
